@@ -53,7 +53,7 @@ In my smart home automation system I've build a security system with the node-re
 }
 ```
 
-#### configuration for security system
+#### configuration for the security system
 ```
 {
     "triggerInput": "topic",
