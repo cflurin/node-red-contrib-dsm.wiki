@@ -7,7 +7,7 @@ In my smart home automation system I've build a security system with the node-re
 1. start or set all dsm's
 2. arm the security system
 3. try the sensor input simulation (magnet contact, button click)
-4. try reset or disarm
+4. try disarm, reset
 
 #### configuration for the open alarm:
 ```
