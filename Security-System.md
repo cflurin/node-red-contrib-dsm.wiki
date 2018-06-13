@@ -1,4 +1,4 @@
-In my smart home automation system I've built a security system with the node-red build in nodes, it works but I wanted to simplify the flow + subflow. Here is a solution based on the `dynamic state machine`:
+A simple `Security System` based on the `dynamic state machine`:
 
 ![](https://user-images.githubusercontent.com/5056710/41191077-3f48739c-6bea-11e8-803a-42af8333eef7.jpeg)
 
