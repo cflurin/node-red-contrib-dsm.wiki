@@ -1,6 +1,22 @@
 In this use case the CO2 value (e.g. from a netatmo weather station) is triggered periodically (interval 10 minutes). The dsm only sends a notification when the high level or the low level is crossed. 
 
 ![dsm4](https://user-images.githubusercontent.com/5056710/41459143-f31ab798-7088-11e8-9687-f6eff855b8db.jpeg)
+
+### Configuration:
+
+```js
+{
+    "currentState": "low_level",
+    "states": {
+        "low_level": {
+            "cross_high": "high_level"
+        },
+        "high_level": {
+            "cross_low": "low_level"
+        }
+    }
+}
+```
 ### Flow:
 
 ```js
