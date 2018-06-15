@@ -1,11 +1,12 @@
-In this use case the CO2 value (e.g. from a netatmo weather station) is triggered periodically (interval 10 minutes). The `dsm`node only sends a notification when the high level or the low level is crossed. 
+In this use case the CO2 value (e.g. from a netatmo weather station) is triggered periodically. The `dsm` node only sends a notification when the high level or the low level is crossed. The `currentState` is additionally stored in the global variable `co2_level`.
 
 ![dsm4](https://user-images.githubusercontent.com/5056710/41459143-f31ab798-7088-11e8-9687-f6eff855b8db.jpeg)
 
 ### Configuration:
 
-```js
+```
 {
+    "globalOutput": "co2_level",
     "currentState": "low_level",
     "states": {
         "low_level": {
