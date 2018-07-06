@@ -10,8 +10,8 @@ Version 0.4.0 and higher supports data and methods. In this example a delay time
     },
     "methods": {
         "set": "output=false;",
-        "set_delay": "sm.data.delay = msg.payload;output=false;",
-        "get_delay": "msg.delay = sm.data.delay;"
+        "setDelay": "sm.data.delay = msg.payload;output=false;",
+        "getDelay": "msg.delay = sm.data.delay;"
     }
 }
 ```
