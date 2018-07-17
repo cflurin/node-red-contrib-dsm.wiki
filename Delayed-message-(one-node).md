@@ -9,7 +9,6 @@ A single node approach to store a delay (local) and to send a msg to the output 
         "delay": 2000
     },
     "methods": {
-        "set": "output=false;",
         "setDelay": "sm.data.delay = msg.payload;output=false;",
         "delay": "setTimeout(function() {node.send(msg)}, sm.data.delay);output=false;"
     }
