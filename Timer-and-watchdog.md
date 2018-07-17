@@ -9,7 +9,6 @@
         "delay2": 2000
     },
     "methods": {
-        "set": "output=false;",
         "delay1": {
             "name": "setData"
         },
