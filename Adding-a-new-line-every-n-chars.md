@@ -4,7 +4,6 @@
 ```
 {
     "methods": {
-        "set": "output=false;",
         "addLinefeed": "msg.payload = msg.payload.replace(/(.{3})/g,'$1\\n');"
     }
 }
