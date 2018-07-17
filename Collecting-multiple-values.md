@@ -20,7 +20,6 @@ Often you have to collect multiple values before you can control devices or gene
         "outdoor": 0
     },
     "methods": {
-        "set": "output=false;",
         "setData": "sm.data[msg.payload.name]=msg.payload.value;output=false;",
         "getData": "msg.payload=RED.util.cloneMessage(sm.data);sm.data.indoor=0;sm.data.outdoor=0;"
     }
