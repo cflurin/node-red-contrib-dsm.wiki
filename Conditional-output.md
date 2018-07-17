@@ -5,7 +5,13 @@ This example shows the use of the general purpose method `onTransition`
 ### Configuration
 ```
 {
-    "stateOutput": "payload",
+    "currentState": "onestate",
+    "states": {
+        "onestate": {
+            "indoor": "onestate",
+            "outdoor": "onestate"
+        }
+    },
     "data": {
         "indoor":  20,
         "outdoor": 20
@@ -13,7 +19,7 @@ This example shows the use of the general purpose method `onTransition`
     "methods": {
         "indoor": "sm.data.indoor=msg.payload",
         "outdoor": "sm.data.outdoor=msg.payload",
-        "onTransition" :"if (sm.data.indoor > sm.data.outdoor) {msg.payload = 'indoor>outdoor';} else if (sm.data.indoor < sm.data.outdoor) {msg.payload = 'indoor < outdoor';} else {output = false;}"
+        "onTransition" :"if (sm.data.indoor > sm.data.outdoor) {msg.payload = 'indoor > outdoor';} else if (sm.data.indoor < sm.data.outdoor) {msg.payload = 'indoor < outdoor';} else {output = false;}"
     }
 }
 ```
@@ -21,6 +27,5 @@ This example shows the use of the general purpose method `onTransition`
 ### Flow
 
 ```
-[{"id":"597f1fbd.5d1c8","type":"dsm","z":"cb099c1f.9ea6b","name":"","sm_config":"{\n    \"stateOutput\": \"payload\",\n    \"data\": {\n        \"indoor\":  20,\n        \"outdoor\": 20\n    },\n    \"methods\": {\n        \"indoor\": \"sm.data.indoor=msg.payload\",\n        \"outdoor\": \"sm.data.outdoor=msg.payload\",\n        \"onTransition\" :\"if (sm.data.indoor > sm.data.outdoor) {msg.payload = 'indoor > outdoor';} else if (sm.data.indoor < sm.data.outdoor) {msg.payload = 'indoor < outdoor';} else {output = false;}\"\n    }\n}\n","x":350,"y":1760,"wires":[["a6ba79f7.8a8098"]]},{"id":"8a390cdb.85c87","type":"inject","z":"cb099c1f.9ea6b","name":"","topic":"indoor","payload":"22","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":120,"y":1680,"wires":[["597f1fbd.5d1c8"]]},{"id":"70126f83.1524b","type":"inject","z":"cb099c1f.9ea6b","name":"","topic":"outdoor","payload":"20","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":120,"y":1820,"wires":[["597f1fbd.5d1c8"]]},{"id":"f6f4d422.caaa08","type":"inject","z":"cb099c1f.9ea6b","name":"","topic":"outdoor","payload":"25","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":120,"y":1780,"wires":[["597f1fbd.5d1c8"]]},{"id":"31d9bf69.4cb14","type":"inject","z":"cb099c1f.9ea6b","name":"","topic":"indoor","payload":"20","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":120,"y":1720,"wires":[["597f1fbd.5d1c8"]]},{"id":"a6ba79f7.8a8098","type":"debug","z":"cb099c1f.9ea6b","name":"","active":true,"tosidebar":true,"console":false,"tostatus":true,"complete":"payload","x":590,"y":1760,"wires":[]},{"id":"cab6a5a4.76b788","type":"comment","z":"cb099c1f.9ea6b","name":"Conditional output _______________________________________","info":"","x":270,"y":1620,"wires":[]}]
+[{"id":"e0e2d204.f6dd6","type":"dsm","z":"57ef434a.058a6c","name":"","sm_config":"{\n    \"currentState\": \"onestate\",\n    \"states\": {\n        \"onestate\": {\n            \"indoor\": \"onestate\",\n            \"outdoor\": \"onestate\"\n        }\n    },\n    \"data\": {\n        \"indoor\":  20,\n        \"outdoor\": 20\n    },\n    \"methods\": {\n        \"indoor\": \"sm.data.indoor=msg.payload\",\n        \"outdoor\": \"sm.data.outdoor=msg.payload\",\n        \"onTransition\" :\"if (sm.data.indoor > sm.data.outdoor) {msg.payload = 'indoor > outdoor';} else if (sm.data.indoor < sm.data.outdoor) {msg.payload = 'indoor < outdoor';} else {output = false;}\"\n    }\n}\n","x":330,"y":3940,"wires":[["4bf01ac5.4635d4"]]},{"id":"28e4441c.5361bc","type":"inject","z":"57ef434a.058a6c","name":"","topic":"indoor","payload":"22","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":100,"y":3860,"wires":[["e0e2d204.f6dd6"]]},{"id":"f52cdd49.5763c","type":"inject","z":"57ef434a.058a6c","name":"","topic":"outdoor","payload":"20","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":100,"y":4000,"wires":[["e0e2d204.f6dd6"]]},{"id":"f258d56f.351048","type":"inject","z":"57ef434a.058a6c","name":"","topic":"outdoor","payload":"25","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":100,"y":3960,"wires":[["e0e2d204.f6dd6"]]},{"id":"3db4ab7f.522f84","type":"inject","z":"57ef434a.058a6c","name":"","topic":"indoor","payload":"20","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":100,"y":3900,"wires":[["e0e2d204.f6dd6"]]},{"id":"4bf01ac5.4635d4","type":"debug","z":"57ef434a.058a6c","name":"","active":true,"tosidebar":true,"console":false,"tostatus":true,"complete":"payload","x":590,"y":3940,"wires":[]},{"id":"287fcb63.ee8314","type":"comment","z":"57ef434a.058a6c","name":"Conditional output _______________________________________","info":"","x":250,"y":3800,"wires":[]}]
 ```
-
