@@ -4,7 +4,7 @@ A simple `Security System` based on the `dynamic state machine`:
 
 ### How to use
 
-1. start or set all dsm's
+1. set all dsm's
 2. arm the security system
 3. try the sensor input simulation (magnet contact, button click)
 4. try disarm, reset
