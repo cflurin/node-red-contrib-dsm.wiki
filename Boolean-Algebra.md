@@ -40,7 +40,8 @@ As per definition node-red nodes have only one input. If you need to evaluate tw
 ```
 ### Practical use case
 
-Usually the boolean values are `true` or `false`.
+Usually the inputs use the topic for the variable name and the payload for the value `true` or `false`,
+here is how it look like:
 
 ![dsm12b](https://user-images.githubusercontent.com/5056710/42887565-888d0b46-8aa6-11e8-8e02-141c327c3687.png)
 
