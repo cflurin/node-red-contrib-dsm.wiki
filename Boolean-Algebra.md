@@ -1,4 +1,4 @@
-As per definition node-red nodes has only one input. If you need to evaluate two values, node-red offers several solutions using context variables (global or flow). One easy way is to use a state machine.
+As per definition node-red nodes have only one input. If you need to evaluate two values, node-red offers several solutions using context variables (global or flow). One easy way is to use a state machine.
 
 ![dsm11](https://user-images.githubusercontent.com/5056710/42873846-279e03ce-8a80-11e8-8269-9b608738c4d4.png)
 
