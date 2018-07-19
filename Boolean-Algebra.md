@@ -63,7 +63,7 @@ here is how it look like:
     "methods": {
         "a": "sm.data.a=msg.payload",
         "b": "sm.data.b=msg.payload",
-        "onTransition" :"if (sm.data.a && sm.data.b) {msg.payload = true;} else {msg.payload = false;}"
+        "onTransition": "if (sm.data.a && sm.data.b) {msg.payload = true;} else {msg.payload = false;}"
     }
 }
 ```
