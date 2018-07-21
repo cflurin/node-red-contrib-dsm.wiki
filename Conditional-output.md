@@ -1,7 +1,6 @@
 This example shows the use of the general purpose method `onTransition`
 
-![dsm10b](https://user-images.githubusercontent.com/5056710/42846723-157be758-8a1a-11e8-95b4-208a9c836038.jpeg)
-
+![dsm10b](https://user-images.githubusercontent.com/5056710/43037183-e1e433fc-8d0a-11e8-8975-ce32e2660a7d.jpeg)
 ### Configuration
 ```
 {
