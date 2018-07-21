@@ -1,6 +1,6 @@
 A simple `Security System` based on the `dynamic state machine`:
 
-![](https://user-images.githubusercontent.com/5056710/41191077-3f48739c-6bea-11e8-803a-42af8333eef7.jpeg)
+![dsm3](https://user-images.githubusercontent.com/5056710/43037157-7e913822-8d0a-11e8-8073-f6ff6f21d0cd.jpeg)
 
 ### How to use
 
