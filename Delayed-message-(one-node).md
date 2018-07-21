@@ -1,6 +1,6 @@
 A single node approach to store a delay (local) and to send a msg to the output after the delay.
 
-![dsm8](https://user-images.githubusercontent.com/5056710/42512234-55f33960-8454-11e8-8857-b8e7fccedeef.jpeg)
+![dsm8](https://user-images.githubusercontent.com/5056710/43037198-35ac461e-8d0b-11e8-8edd-4a70806f93e4.jpeg)
 
 #### Configuration
 ```
