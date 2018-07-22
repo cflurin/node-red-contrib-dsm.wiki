@@ -1,4 +1,4 @@
-In this use case the CO2 value (e.g. from a netatmo weather station) is triggered periodically. The first `topic dsm` build a topic for the `CO2 dsm`, which only sends a notification when the high level or the low level is crossed. The `currentState` is additionally stored in the global variable `co2_level`. The status can be customized.
+In this use case the CO2 value (e.g. from a netatmo weather station) is triggered periodically. The first `topic dsm` build a topic for the `CO2 dsm`, which only sends a notification when the high level or the low level is crossed. The `currentState` is additionally stored in the global variable `co2_level`. The status can be defined depending on the msg.payload resp. the currentState.
 
 ![dsm4-72](https://user-images.githubusercontent.com/5056710/43044093-0ada15ac-8da0-11e8-9a6f-f0be9ae2587e.png)
 
