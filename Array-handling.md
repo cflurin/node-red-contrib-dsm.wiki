@@ -2,6 +2,26 @@ A simple example that shows how to fill a 24 elements array, it adds one element
 
 ![array-7 2](https://user-images.githubusercontent.com/5056710/43046694-e15ddcae-8dcc-11e8-8eb7-f873e7993a2c.png)
 
+### Configuration
+
+```
+{
+    "globalOutput": "hum",
+    "stateOutput": "payload",
+    "currentState": [],
+    "methods": {
+        "onTransition": "sm.currentState.unshift(msg.payload);sm.currentState.splice(24, 1);msg.payload=sm.currentState;output=true;",
+        "status": {
+            "fill": "blue",
+            "shape": "dot",
+            "text": {
+                "get": "JSON.stringify(sm.currentState)"
+              }
+          }   
+    }
+}
+```
+
 ### Flow
 
 ```
