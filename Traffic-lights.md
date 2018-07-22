@@ -1,4 +1,4 @@
-One popular example when introducing `finite state machine` is the `traffic light`. Although this example probably has no practical use here is one approach using dsm:
+One popular example when introducing `finite state machine` is the `traffic lights`. Although this example probably has no practical use here is one approach using dsm:
 
 ![traffic_light-72](https://user-images.githubusercontent.com/5056710/43044316-ff35f12c-8da3-11e8-87d1-677cce7340a9.png)
 ### Flow
