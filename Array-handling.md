@@ -1,4 +1,4 @@
-A simple example to fill a 24 elements array, it adds one element to the beginning of the array and deletes the last one. The array is also stored in a global variable and can be used in any flow.
+A simple example that shows how to fill a 24 elements array, it adds one element to the beginning of the array and deletes the last one. The array is also stored in a global variable and can be used in any flow.
 
 ![array-7 2](https://user-images.githubusercontent.com/5056710/43046694-e15ddcae-8dcc-11e8-8eb7-f873e7993a2c.png)
 
