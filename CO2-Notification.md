@@ -2,7 +2,7 @@ In this use case the CO2 value (e.g. from a netatmo weather station) is triggere
 
 ![dsm4-72](https://user-images.githubusercontent.com/5056710/43044093-0ada15ac-8da0-11e8-9a6f-f0be9ae2587e.png)
 
-### Topic dsm Configuration:
+### Topic dsm configuration:
 
 ```
 {
@@ -18,7 +18,7 @@ In this use case the CO2 value (e.g. from a netatmo weather station) is triggere
 }
 ```
 
-### CO2 Configuration:
+### CO2 dsm configuration:
 
 ```
 {
