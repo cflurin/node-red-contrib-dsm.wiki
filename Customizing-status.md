@@ -6,7 +6,7 @@
 ```
 {
     "methods": {
-        "onTransition": "if(msg.payload.includes('green')) {sta.fill='green'} else if(msg.payload.includes('yellow')) {sta.fill='yellow'} else {sta.fill='grey'}",
+        "onTransition": "output=true;if(msg.payload.includes('green')) {sta.fill='green'} else if(msg.payload.includes('yellow')) {sta.fill='yellow'} else {sta.fill='grey'}",
         "status": {
             "shape": "dot",
             "text": {
