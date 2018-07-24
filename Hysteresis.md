@@ -1,6 +1,8 @@
 Hysteresis is often used to control a device (heating) depending on an input value (temperature).
 It avoids multiple switching when the value is swinging.
 
+For Example let's say the setpoint is 20 °C degrees and the hysteresis is 1 °C so just set pu=20.5 and pd=19.5.
+
 ![hysteresis-7 2](https://user-images.githubusercontent.com/5056710/43150076-519097a8-8f69-11e8-85cc-3e5784ed9515.png)
 
 ### Configuration
