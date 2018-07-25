@@ -18,7 +18,7 @@ For Example let's say the setpoint is 20 °C and the hysteresis is 1 °C so just
     "methods": {
         "onBeforeTransition": "if(msg.payload>sm.data.pu){sm.currentState='off';}else if(msg.payload<sm.data.pd){sm.currentState='on';}else{sm.currentState='inter';}",
         "onTransition": "if(sm.currentState!==sm.data.old){sm.data.old=sm.currentState;if(sm.currentState==='inter'){output=false;}else{output=true;}}else{output=false;}",
-        "onAfterTransition": "if(sm.currentState==='off'){sta.fill='blue';}else if(sm.currentState==='on'){sta.fill='yellow';}else{sta.fill='grey';};msg.payload=sm.currentState;",
+        "onAfterTransition": "if(sm.currentState==='off'){sta.fill='blue';}else if(sm.currentState==='on'){sta.fill='yellow';}else{sta.fill='grey';}msg.payload=sm.currentState;",
         "status": {
             "shape": "dot",
             "text": {
