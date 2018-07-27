@@ -1,7 +1,7 @@
 Hysteresis is often used to control a device (heating/cooling) depending on an input value (temperature).
 It avoids multiple switching when the value is swinging.
 
-For Example let's say the setpoint is 20 °C and the hysteresis is 1 °C so just set setpoint_high=20.5 and setpoint_low=19.5. The outputs `grater_high` and `less_low` can be defined as required.
+For Example let's say the setpoint is 20 °C and the hysteresis is 1 °C so just set setpoint_high=20.5 and setpoint_low=19.5. The outputs `greater_high` and `less_low` can be defined as required.
 
 ![hysteresis-7 3](https://user-images.githubusercontent.com/5056710/43319232-385ca82a-91a4-11e8-8e3f-1a0efd6a7b6b.png)
 
