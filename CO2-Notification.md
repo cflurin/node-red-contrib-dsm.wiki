@@ -36,36 +36,36 @@ In this use case the CO2 value (e.g. from a netatmo weather station) is triggere
 
 ```
 {
-	"globalOutput": "co2_level",
-	"currentState": "low_level",
-	"states": {
-		"low_level": {
-			"cross_high": "high_level"
-		},
-		"high_level": {
-			"cross_low": "low_level"
-		}
-	},
-	"methods": {
-	    "onTransition": [
-	        "msg.payload = 'co2 = '+msg.payload.value+' ppm';",
-	        "",
-	        "if (sm.currentState === 'high_level') {",
-	        "   sta.fill='yellow';",
-	        "} else if(sm.currentState === 'low_level') {",
-	        "   sta.fill='green';",
-	        "} else {",
-	            "sta.fill='grey';",
-	            "output=false;",
-	        "}"
-	    ],
-	    "status": {
-                "shape": "dot",
-                "text": {
+    "globalOutput": "co2_level",
+    "currentState": "low_level",
+    "states": {
+        "low_level": {
+            "cross_high": "high_level"
+        },
+        "high_level": {
+            "cross_low": "low_level"
+        }
+    },
+    "methods": {
+        "onTransition": [
+          "msg.payload = 'co2 = '+msg.payload.value+' ppm';",
+          "",
+          "if (sm.currentState === 'high_level') {",
+          "   sta.fill='yellow';",
+          "} else if(sm.currentState === 'low_level') {",
+          "   sta.fill='green';",
+          "} else {",
+          "sta.fill='grey';",
+          "output=false;",
+          "}"
+          ],
+        "status": {
+            "shape": "dot",
+            "text": {
                 "get": "sm.currentState"
             }
         }
-	}
+    }
 }
 ```
 
