@@ -60,8 +60,8 @@ In this use case the CO2 value (e.g. from a netatmo weather station) is triggere
 	        "}"
 	    ],
 	    "status": {
-            "shape": "dot",
-            "text": {
+                "shape": "dot",
+                "text": {
                 "get": "sm.currentState"
             }
         }
