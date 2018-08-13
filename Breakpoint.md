@@ -11,14 +11,14 @@
 	"methods": {
         "warn": "sm.data.warn = !sm.data.warn;",
         "breakpoint": "sm.data.breakpoint = !sm.data.breakpoint;",
-	    "onTransition": [
-	        "if (msg.topic !== 'warn' && msg.topic !== 'breakpoint') {",
+        "onTransition": [
+            "if (msg.topic !== 'warn' && msg.topic !== 'breakpoint') {",
             "   if (sm.data.warn) node.warn(msg.payload);",
             "   if (sm.data.breakpoint) output = sm.data.breakpoint;",
             "}"
         ],
-	    "status": {
-	        "fill": {
+        "status": {
+            "fill": {
                 "get": "sm.data.warn || sm.data.breakpoint ? 'yellow' : 'grey';"
             },
             "shape": "dot",
@@ -26,7 +26,7 @@
                 "get": "'warn: '+sm.data.warn+' - breakpoint: '+sm.data.breakpoint;"
             }
         }
-	}
+    }
 }
 ```
 
