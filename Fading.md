@@ -5,6 +5,7 @@ Settings:
 - step: increasing/decreasing value
 - delay: time interval in milliseconds between steps
 
+**Note: version 0.10.1 or higher required.**
 
 ![fading](https://user-images.githubusercontent.com/5056710/44943477-325f3e80-adc7-11e8-8a53-e2babac6b1fd.png)
 
