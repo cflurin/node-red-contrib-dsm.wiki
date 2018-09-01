@@ -3,7 +3,7 @@ Purpose: brightness fade-in and fade-out
 Settings:
 
 - step: increasing/decreasing value
-- delay: time interval between steps
+- delay: time interval in milliseconds between steps
 
 
 ![fading](https://user-images.githubusercontent.com/5056710/44943477-325f3e80-adc7-11e8-8a53-e2babac6b1fd.png)
