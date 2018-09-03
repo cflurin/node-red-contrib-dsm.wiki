@@ -1,7 +1,7 @@
 The control system can be used to control a value like the temperature in a case.
 In this example it will cool a case containing e.g a Raspberry Pi or a 3D-Printer.
 
-It isn't an on/off neither a PID-control, it uses the `fuzzy logic` idea with the goal to simplify the setup and the fine-tuning.
+It isn't an on/off control like a thermostat neither a PID-control, it uses the `fuzzy logic` idea with the goal to simplify the setup and the fine-tuning.
 
 The setpoint (target) is defined by the value hot = 28 and cool = 26, the actual setpoint is the average value = 27.
 
