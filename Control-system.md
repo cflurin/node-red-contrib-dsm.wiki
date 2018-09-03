@@ -5,7 +5,7 @@ It isn't an on/off neither a PID-control, it uses the `fuzzy logic` idea with th
 
 The setpoint (target) is defined by the value hot = 28 and cool = 26, the actual setpoint is the average value = 27.
 
-The input is the temperature from a ds1820 sensor and the output controls a fan [0-100].
+The input is the temperature from a ds18b20 sensor and the output controls a fan [0-100].
 
 ![control_sysem](https://user-images.githubusercontent.com/5056710/44994659-f03d2500-af9f-11e8-855e-03c202a15940.png)
 
