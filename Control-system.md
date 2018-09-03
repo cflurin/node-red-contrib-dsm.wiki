@@ -7,7 +7,7 @@ The setpoint (target) is defined by the value hot = 28 and cool = 26, the actual
 
 The input is the temperature from a ds18b20 sensor and the output controls a fan [0-100].
 
-This value can be changed in the data object:
+These values can be changed in the data object:
 
 ```
     "data": {
