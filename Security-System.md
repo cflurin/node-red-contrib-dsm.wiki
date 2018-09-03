@@ -10,6 +10,7 @@ A simple `Security System` based on the `dynamic state machine`:
 4. try disarm, reset
 
 **Note: The dsm properties can also be defined in the edit dsm node window, so you can remove the `set` inject nodes**
+
 #### configuration for the open alarm:
 ```
 {
