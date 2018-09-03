@@ -7,6 +7,17 @@ The setpoint (target) is defined by the value hot = 28 and cool = 26, the actual
 
 The input is the temperature from a ds18b20 sensor and the output controls a fan [0-100].
 
+This value can be changed in the data object:
+
+```
+    "data": {
+        "hot": 28,
+        "cool": 26,
+        "min": 0,
+        "max": 100
+    },
+```
+
 ![control_sysem](https://user-images.githubusercontent.com/5056710/44994659-f03d2500-af9f-11e8-855e-03c202a15940.png)
 
 ### Configuration
