@@ -1,16 +1,23 @@
 A single node approach to store a delay (local) and to send a msg to the output after the delay.
 
-![delay-one-node-7 2](https://user-images.githubusercontent.com/5056710/43071094-f6b165f8-8e71-11e8-8be9-6f5767d96ac9.png)
+![delay](https://user-images.githubusercontent.com/5056710/45478848-308d6780-b745-11e8-993a-1137b1b540c9.png)
 
 #### Configuration
 ```
 {
     "data": {
-        "delay": 1000
+        "delay": 3000
     },
     "methods": {
-        "setDelay": "sm.data.delay = msg.payload;output=false;",
-        "delay": "setTimeout(function() {node.send(msg)}, sm.data.delay);output=false;",
+        "setDelay": "sm.data.delay = msg.payload;",
+        "default": {
+            "name": "timer",
+            "param": "delay",
+            "do": [
+                "node.status({fill:'blue', shape:'ring', text:msg.payload});",
+                "node.send(msg);"
+            ]
+        },
         "status": {
             "fill": "blue",
             "shape": "dot",
@@ -25,6 +32,6 @@ A single node approach to store a delay (local) and to send a msg to the output 
 #### Flow
 
 ```
-[{"id":"dabf0816.94bc38","type":"dsm","z":"57ef434a.058a6c","name":"","sm_config":"{\n    \"data\": {\n        \"delay\": 1000\n    },\n    \"methods\": {\n        \"setDelay\": \"sm.data.delay = msg.payload;output=false;\",\n        \"delay\": \"setTimeout(function() {node.send(msg)}, sm.data.delay);output=false;\",\n        \"status\": {\n            \"fill\": \"blue\",\n            \"shape\": \"dot\",\n            \"text\": {\n                \"get\": \"sm.data.delay\"\n            }\n        }\n    }\n}","x":310,"y":3320,"wires":[["9d6f9172.0d34d"]]},{"id":"9f673726.f46e28","type":"inject","z":"57ef434a.058a6c","name":"","topic":"setDelay","payload":"2000","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":130,"y":3300,"wires":[["dabf0816.94bc38"]]},{"id":"1222aa72.b16e86","type":"inject","z":"57ef434a.058a6c","name":"","topic":"setDelay","payload":"5000","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":131,"y":3338,"wires":[["dabf0816.94bc38"]]},{"id":"9d6f9172.0d34d","type":"debug","z":"57ef434a.058a6c","name":"","active":true,"tosidebar":true,"console":false,"tostatus":true,"complete":"payload","x":470,"y":3320,"wires":[]},{"id":"551a9f32.440ad","type":"inject","z":"57ef434a.058a6c","name":"delay","topic":"delay","payload":"delayed msg","payloadType":"str","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":150,"y":3380,"wires":[["dabf0816.94bc38"]]}]
+[{"id":"b515039c.868a4","type":"inject","z":"57ef434a.058a6c","name":"","topic":"setDelay","payload":"2000","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":110,"y":3320,"wires":[["ca209e47.928a3"]]},{"id":"a9267621.f4dfa8","type":"inject","z":"57ef434a.058a6c","name":"","topic":"","payload":"delayed msg","payloadType":"str","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":110,"y":3400,"wires":[["ca209e47.928a3"]]},{"id":"1c7b4650.41cb3a","type":"inject","z":"57ef434a.058a6c","name":"","topic":"setDelay","payload":"4000","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":111,"y":3358,"wires":[["ca209e47.928a3"]]},{"id":"4b822dd8.f6c324","type":"debug","z":"57ef434a.058a6c","name":"","active":true,"tosidebar":true,"console":false,"tostatus":true,"complete":"payload","x":450,"y":3360,"wires":[]},{"id":"ca209e47.928a3","type":"dsm","z":"57ef434a.058a6c","name":"delay","sm_config":"{\n    \"data\": {\n        \"delay\": 3000\n    },\n    \"methods\": {\n        \"setDelay\": \"sm.data.delay = msg.payload;\",\n        \"default\": {\n            \"name\": \"timer\",\n            \"param\": \"delay\",\n            \"do\": [\n                \"node.status({fill:'blue', shape:'ring', text:msg.payload});\",\n                \"node.send(msg);\"\n            ]\n        },\n        \"status\": {\n            \"fill\": \"blue\",\n            \"shape\": \"dot\",\n            \"text\": {\n                \"get\": \"sm.data.delay\"\n            }\n        }\n    }\n}","x":300,"y":3360,"wires":[["4b822dd8.f6c324"]]}]
 ```
 
