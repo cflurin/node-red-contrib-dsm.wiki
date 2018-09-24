@@ -35,7 +35,7 @@ For Example let's say the setpoint is 20 °C and the hysteresis is 1 °C so just
             "       output=false;",
             "   }",
             "}"
-            ],
+        ],
         "onTransition": [
             "if (output) {",
             "   if (sm.currentState!==sm.old) {",
