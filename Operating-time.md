@@ -1,4 +1,4 @@
-**Wikipedia definition:** _The time interval between the instant of the occurrence of a specified input condition to a system and the instant of completion of a specified operation._
+**Wiktionary definition:** _The time interval between the instant of the occurrence of a specified input condition to a system and the instant of completion of a specified operation._
 
 ![operating_time](https://user-images.githubusercontent.com/5056710/46202952-89015f00-c318-11e8-8cec-055f28542e9a.png)
 
