@@ -1,4 +1,4 @@
-Flow to backup the node-red-files from your Node-RED user directory. The dsm will go trough 3 steps:
+Flow to backup the node-red-files from your node-red user directory. The dsm will go trough 3 steps:
 
 1. delete the old zip file
 2. zip all the files to a zip-file, filename `yyy-mm-ddThhmmss_nr.zip`
