@@ -4,6 +4,8 @@ Flow to backup the node-red-files from your Node-RED user directory. The dsm wil
 2. zip all the files to a zip-file, filename `yyy-mm-ddThhmmss_nr.zip`
 3. output a msg ready to input a dropbox node
 
+**Note: version 0.12.2 or higher required.**
+
 ![backup](https://user-images.githubusercontent.com/5056710/46580317-b211a600-ca22-11e8-84ad-3604b2611f69.png)
 
 ### Configuration
