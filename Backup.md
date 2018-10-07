@@ -2,7 +2,7 @@ Flow to backup the node-red-files from your node-red user directory. The dsm wil
 
 1. delete the old zip file
 2. zip all the files to a zip-file, filename `yyy-mm-ddThhmmss_nr.zip`
-3. output a msg ready to input a dropbox node
+3. output a msg ready to feed a dropbox node
 
 **Note: version 0.12.2 or higher required.**
 
