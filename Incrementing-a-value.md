@@ -1,6 +1,6 @@
 Incrementing a value can be used e.g. to turn on a light incrementing the brightness from 0 to 100 by a step of 10.
 
-**Note: version 0.12.1 or higher required.**
+**Note: version 0.12.1 or newer is required.**
 
 ![increment](https://user-images.githubusercontent.com/5056710/43603964-cee831e8-9694-11e8-8545-dc137c1ec72a.png)
 ### Configuration
