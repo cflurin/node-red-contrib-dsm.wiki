@@ -3,7 +3,7 @@ Features:
 - Start/Stop
 - The interval can be set without redeploying
 
-**Note: version 0.12.1 or higher required.**
+**Note: version 0.12.1 or newer is required.**
 
 ![interval2](https://user-images.githubusercontent.com/5056710/46360467-cb55d380-c66b-11e8-8cbf-c78a9e5cbe6d.png)
 
