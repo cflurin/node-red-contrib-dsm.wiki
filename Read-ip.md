@@ -1,4 +1,4 @@
-The dsm read your router ip and save it (sm.data.ip). If the ip changes, the output will show the new ip.
+The dsm reads your WAN router ip and saves it (sm.data.ip). If the ip changes, the output will show the new ip.
  
 ![readip](https://user-images.githubusercontent.com/5056710/47358478-19d61b00-d6ca-11e8-9ec4-6c5d50524388.png)
 
