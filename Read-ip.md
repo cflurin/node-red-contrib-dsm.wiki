@@ -20,9 +20,9 @@ The dsm read your router ip and save it (sm.data.ip). If the ip changes, the out
         "ip": null
     },
     "methods": {
-		"init": [
-		    "sm.request = require('request');"
-		],
+	"init": [
+	    "sm.request = require('request');"
+	],
         "read": [
             "sm.request.get({url: sm.data.url}, function(error, response, body) {",
             "   if (!error && response.statusCode == 200) {",
