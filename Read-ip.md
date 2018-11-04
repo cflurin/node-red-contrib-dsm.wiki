@@ -20,9 +20,9 @@ The dsm reads the WAN router ip and saves it (sm.data.ip). If the ip changes, th
         "ip": null
     },
     "methods": {
-		"init": [
-		    "sm.request = require('request');"
-		],
+	"init": [
+	    "sm.request = require('request');"
+	],
         "read": [
             "sm.request.get({url: sm.data.url}, function(error, response, body) {",
             "   if (!error && response.statusCode == 200) {",
