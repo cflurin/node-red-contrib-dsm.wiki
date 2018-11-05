@@ -28,7 +28,7 @@
             "msg.delay = 'delay '+ sm.delay.toFixed(2);",
             "timeout.delay = setTimeout(function() {",
             "   node.send(msg);",
-            "   resume('running',msg);",
+            "   resume('running', msg);",
             "},sm.delay*1000);"
         ],
         "stop": [
