@@ -1,4 +1,4 @@
-The node stores the chart data from the chart output 1. On restart the stored data is retrieved and sent to the chart input. The data can be retrieved or cleared at at any time by sending the corresponding topics (`retrieve`, `clear`) to the input.
+The node stores the chart data from the chart output 1. On restart the stored data is retrieved and sent to the chart input. The data can be retrieved or cleared at any time by sending the corresponding topics (`retrieve`, `clear`) to the input.
 
 The data are stored in a `local` variable (context), no globals are used.
 
