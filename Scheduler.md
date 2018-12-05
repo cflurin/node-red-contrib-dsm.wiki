@@ -1,4 +1,4 @@
-This example shows how to combine several scheduler (schedex) for turning on/off devices.
+This example shows how to combine several schedulers (schedex) for turning on/off devices.
 Additionally a manual control can be used which turns the auto mode off.
 
 **Note:** You need to install `node-red-contrib-schedex`
