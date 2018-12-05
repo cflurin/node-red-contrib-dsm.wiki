@@ -1,7 +1,8 @@
 This example shows how to combine several scheduler (schedex) for turning on/off devices.
 Additionally a manual control can be used which turns the auto mode off.
 
-You need to install `node-red-contrib-schedex`
+**Note:** You need to install `node-red-contrib-schedex`
+
 ![scheduler](https://user-images.githubusercontent.com/5056710/49508840-0bac1a80-f884-11e8-87c9-167791b3eca2.png)
 
 ### Configuration
