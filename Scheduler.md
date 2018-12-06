@@ -5,6 +5,8 @@ Additionally a manual control can be used which turns the auto mode off.
 
 ![scheduler](https://user-images.githubusercontent.com/5056710/49588363-cc0a2f00-f966-11e8-888f-d19a8f4e2aeb.png)
 
+**>>> Set the latitude and longitude for your city.**
+
 ### Configuration
 
 ```
