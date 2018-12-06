@@ -3,7 +3,7 @@ Additionally a manual control can be used which turns the auto mode off.
 
 **Note:** You need to install `node-red-contrib-schedex`
 
-![scheduler](https://user-images.githubusercontent.com/5056710/49508840-0bac1a80-f884-11e8-87c9-167791b3eca2.png)
+![scheduler](https://user-images.githubusercontent.com/5056710/49588363-cc0a2f00-f966-11e8-888f-d19a8f4e2aeb.png)
 
 ### Configuration
 
