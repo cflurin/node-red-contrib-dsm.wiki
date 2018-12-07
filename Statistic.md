@@ -1,3 +1,5 @@
+Replacement for [node-red-contrib-flow-statistics](https://github.com/cflurin/node-red-contrib-flow-statistics)
+
 ![statistic](https://user-images.githubusercontent.com/5056710/47963853-e7191480-e031-11e8-942a-a0bd164ed2ca.png)
 
 ### Configuration
