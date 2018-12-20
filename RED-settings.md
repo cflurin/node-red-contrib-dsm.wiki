@@ -1,4 +1,4 @@
-This isn't a typical dsm use case, it uses a dsm methods to get some infos about the node-red settings.
+This isn't a typical dsm use case, it uses the dsm methods to get some infos about the node-red settings.
 
 ![redsettings](https://user-images.githubusercontent.com/5056710/50149363-4cac2200-02bb-11e9-98a7-5e035804c670.png)
 
