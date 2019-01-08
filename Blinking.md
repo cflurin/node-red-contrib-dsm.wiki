@@ -1,5 +1,6 @@
-A flow to blink a LED (Raspberry Pi pin).
-Settings are provided for on/off time and the number of blinks. Optionally the output `on/off = 1/0` can be set to `true/false`, `"on"/"off"` or whatever you need.
+A dsm for blinking a LED (Raspberry Pi pin). The next input is triggered only after the sequence is finished or after a stop input.
+
+Settings are provided for on/off time and the number of blinks. Optionally the output (default 1/0) can be set to `true/false`, `"on"/"off"` or whatever you need.
 
 ![blinking](https://user-images.githubusercontent.com/5056710/50776229-c4f17c00-1298-11e9-8610-278799e1f172.png)
 
