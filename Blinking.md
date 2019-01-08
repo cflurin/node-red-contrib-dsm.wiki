@@ -1,4 +1,4 @@
-A dsm for blinking a LED (Raspberry Pi pin). The next input is triggered only after the sequence is finished or after a stop input.
+A dsm for blinking a LED (Raspberry Pi pin). Feature: The next input is only triggered after the sequence is finished or after a stop input.
 
 Settings are provided for on/off time and the number of blinks. Optionally the output (default 1/0) can be set to `true/false`, `"on"/"off"` or whatever you need.
 
