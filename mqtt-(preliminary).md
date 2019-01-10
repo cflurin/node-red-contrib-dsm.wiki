@@ -2,48 +2,81 @@
 
 ```
 {
+    "triggerInput": "trigger",
+    "stateOutput": "current",
+    "currentState": "disconnected",
+    "states": {
+        "disconnected": {
+            "connect": "connected"
+        },
+        "connected": {
+            "get_message": "disconnected"
+        }
+    },
     "data": {
-        "topic": "test",
         "options": {
-            "host": "127.0.0.1",
+            "host": "hostname",
             "port": 1883,
-            "username": "myname",
-            "password": "mypw"
+            "username": "...",
+            "password": "..."
         }
     },
     "methods": {
         "init": [
-            "sm.mqtt = require('mqtt');"
+            "sm.mqtt = require('mqtt');",
+            "sta.fill = 'yellow';",
+            "sta.shape = 'ring';"
         ],
-        "onTransition": [
+        "onBeforeTransition": [
+            "if (!msg.trigger) msg.trigger = 'connect';"
+        ],
+        "connect": [
             "var options = sm.data.options;",
-            "var topic = sm.data.topic;",
+            "var topic = msg.topic;",
             "sm.client = sm.mqtt.connect(options);",
             "sm.client.on('connect', function () {",
-            "   sm.client.subscribe(topic);",
+            "   sm.client.subscribe(topic, function (error) {",
+            "       if (!error) {",
+            "           resume('get_message', msg);",
+            "       } else {",
+            "           node.error(error);",
+            "       }",
+            "   });",
             "   sm.fill = 'green';",
-            "   sm.text = 'connected';",
+            "   sm.shape = 'dot';",
             "});",
+            "sm.client.on('close', function () {",
+            "   resume('disconnect', msg);",
+            "});",
+            "sm.client.on('error', function (error) {",
+            "   node.error(error);",
+            "   resume('disconnect', msg);",
+            "});",
+            "output = false;"
+        ],
+        "get_message": [
+            "var topic = msg.topic;",
             "sm.client.on('message', function (topic, buffer) {",
             "   msg.payload = buffer.toString();",
             "   node.send(msg);",
-            "   sm.client.end();",
+            "   resume('disconnect', msg);",
             "});",
-            "sm.client.on('close', function () {",
-            "   sm.client.end();",
-            "});",
-            "sm.client.on('error', function (error) {",
-            "   node.warn(error);",
-            "   sm.client.end();",
-            "});"
-	],
+            "output = false;"
+        ],
+        "disconnect" : [
+            "sm.client.end();",
+            "sm.fill = 'yellow';",
+            "sm.shape = 'ring';"
+        ],
         "status": {
             "fill": {
-                "get": "sm.fill || 'grey';"
+                "get": "sm.fill;"
             },
-            "shape": "dot",
+            "shape": {
+                "get": "sm.shape;"
+            },
             "text": {
-                "get": "sm.text || ' ';"
+                "get": "sm.currentState;"
             }
         }
     }
