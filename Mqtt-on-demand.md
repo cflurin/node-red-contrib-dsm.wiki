@@ -1,7 +1,7 @@
 A `mqtt on demand` dsm.
 
 1. Set your broker options in the dsm `configuration > data.options`.
-2. Send a message (hello mqtt) to a mqtt-out node (Topic: `test/ondemand`, Qos: 2, Retain: true)
+2. Send a message (hello mqtt) to a mqtt-out node (Topic: `test/ondemand`, QoS: 2, Retain: true)
 3. Click the inject node with the Topic: `test/ondemand`
 
 ![mqtt](https://user-images.githubusercontent.com/5056710/50988909-4867d300-150e-11e9-8b32-f90c8a13f364.png)
