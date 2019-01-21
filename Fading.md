@@ -5,9 +5,7 @@ Settings:
 - step: increasing/decreasing value
 - delay: time interval in milliseconds between steps
 
-**Note: version 0.12.1 or newer is required.**
-
-![fading](https://user-images.githubusercontent.com/5056710/44943477-325f3e80-adc7-11e8-8a53-e2babac6b1fd.png)
+![fading](https://user-images.githubusercontent.com/5056710/51470396-0b080e80-1d74-11e9-823b-13c90cf63d37.png)
 
 ### Configuration
 
@@ -22,12 +20,12 @@ Settings:
         "increasing": {
             "increasing": "increasing",
             "fade-out": "decreasing",
-            "end": "stopped"
+            "stop": "stopped"
         },
         "decreasing": {
             "decreasing": "decreasing",
             "fade-in": "increasing",
-            "end": "stopped"
+            "stop": "stopped"
         }
     },
     "data": {
@@ -45,18 +43,18 @@ Settings:
             "} else if (sm.data.target < sm.data.brightness) {",
             "   sm.vector = 'decreasing';",
             "}",
-            "if (timeout.interval) {",
-            "   clearTimeout(timeout.interval);",
+            "if (timeout.id) {",
+            "   clearTimeout(timeout.id);",
             "}",
             "sm.currentState = sm.vector;",
             "resume(sm.vector, msg);"
         ],
         "increasing": [
             "if (msg.payload < sm.data.target) {",
-            "   msg.payload = msg.payload + sm.data.step;",
             "   if (msg.payload > sm.data.target) msg.payload = sm.data.target;",
             "   sm.data.brightness = msg.payload;",
-            "   timeout.interval = setTimeout(function() {",
+            "   timeout.id = setTimeout(function() {",
+            "       msg.payload = msg.payload + sm.data.step;",
             "       node.send(msg);",
             "       resume('increasing', msg);",
             "   }, sm.data.delay);",
@@ -66,16 +64,19 @@ Settings:
         ],
         "decreasing": [
             "if (msg.payload > sm.data.target) {",
-            "   msg.payload = msg.payload - sm.data.step;",
             "   if (msg.payload < sm.data.target) msg.payload = sm.data.target;",
             "   sm.data.brightness = msg.payload;",
-            "   timeout.interval = setTimeout(function() {",
+            "   timeout.id = setTimeout(function() {",
+            "       msg.payload = msg.payload - sm.data.step;",
             "       node.send(msg);",
             "       resume('decreasing', msg);",
             "   }, sm.data.delay);",
             "} else {",
             "   sm.currentState = 'stopped';",
             "}"
+        ],
+        "stop": [
+            "clearTimeout(timeout.id);"
         ],
         "onAfterTransition": "output = false;",
         "status": {
@@ -94,5 +95,5 @@ Settings:
 ### Flow
 
 ```
-[{"id":"c5c110d2.4094a","type":"inject","z":"12f1321f.454d1e","name":"","topic":"target","payload":"0","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":110,"y":2700,"wires":[["b627f828.207308"]]},{"id":"2773e39b.3de92c","type":"debug","z":"12f1321f.454d1e","name":"","active":true,"tosidebar":false,"console":false,"tostatus":true,"complete":"payload","x":470,"y":2700,"wires":[]},{"id":"b627f828.207308","type":"dsm","z":"12f1321f.454d1e","name":"fading","sm_config":"{\n    \"currentState\": \"stopped\",\n    \"states\": {\n        \"stopped\": {\n            \"fade-in\": \"increasing\",\n            \"fade-out\": \"decreasing\"\n        },\n        \"increasing\": {\n            \"increasing\": \"increasing\",\n            \"fade-out\": \"decreasing\",\n            \"end\": \"stopped\"\n        },\n        \"decreasing\": {\n            \"decreasing\": \"decreasing\",\n            \"fade-in\": \"increasing\",\n            \"end\": \"stopped\"\n        }\n    },\n    \"data\": {\n      \"brightness\": 0,\n      \"target\": 0,\n      \"step\": 5,\n      \"delay\": 1000\n    },\n    \"methods\": {\n        \"target\": [\n            \"sm.data.target = msg.payload;\",\n            \"msg.payload = sm.data.brightness;\",\n            \"if (sm.data.target >= sm.data.brightness) {\",\n            \"   sm.vector = 'increasing';\",\n            \"} else if (sm.data.target < sm.data.brightness) {\",\n            \"   sm.vector = 'decreasing';\",\n            \"}\",\n            \"if (timeout.interval) {\",\n            \"   clearTimeout(timeout.interval);\",\n            \"}\",\n            \"sm.currentState = sm.vector;\",\n            \"resume(sm.vector, msg);\"\n        ],\n        \"increasing\": [\n            \"if (msg.payload < sm.data.target) {\",\n            \"   msg.payload = msg.payload + sm.data.step;\",\n            \"   if (msg.payload > sm.data.target) msg.payload = sm.data.target;\",\n            \"   sm.data.brightness = msg.payload;\",\n            \"   timeout.interval = setTimeout(function() {\",\n            \"       node.send(msg);\",\n            \"       resume('increasing', msg);\",\n            \"   }, sm.data.delay);\",\n            \"} else {\",\n            \"   sm.currentState = 'stopped';\",\n            \"}\"\n        ],\n        \"decreasing\": [\n            \"if (msg.payload > sm.data.target) {\",\n            \"   msg.payload = msg.payload - sm.data.step;\",\n            \"   if (msg.payload < sm.data.target) msg.payload = sm.data.target;\",\n            \"   sm.data.brightness = msg.payload;\",\n            \"   timeout.interval = setTimeout(function() {\",\n            \"       node.send(msg);\",\n            \"       resume('decreasing', msg);\",\n            \"   }, sm.data.delay);\",\n            \"} else {\",\n            \"   sm.currentState = 'stopped';\",\n            \"}\"\n        ],\n        \"onAfterTransition\": \"output = false;\",\n        \"status\": {\n            \"fill\": {\n                \"get\": \"sm.currentState==='increasing'?'yellow':sm.currentState==='decreasing'?'blue':'grey'\"\n            },\n            \"shape\": \"dot\",\n            \"text\": {\n                \"get\": \"sm.currentState\"\n            }\n        }\n    }\n}","x":320,"y":2700,"wires":[["2773e39b.3de92c"]]},{"id":"a1592fd2.4fbfb","type":"inject","z":"12f1321f.454d1e","name":"","topic":"target","payload":"50","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":120,"y":2740,"wires":[["b627f828.207308"]]},{"id":"c529a5ce.f88ea8","type":"inject","z":"12f1321f.454d1e","name":"","topic":"target","payload":"80","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":120,"y":2780,"wires":[["b627f828.207308"]]},{"id":"882fcf6c.1d325","type":"ui_slider","z":"12f1321f.454d1e","name":"brightness","label":"{{ value }}","group":"5473257d.b9e0cc","order":1,"width":0,"height":0,"passthru":true,"topic":"target","min":0,"max":"100","step":"5","x":110,"y":2640,"wires":[["383e5d0a.f35d82"]]},{"id":"383e5d0a.f35d82","type":"dsm","z":"12f1321f.454d1e","name":"filter","sm_config":"{\n    \"methods\": {\n        \"onTransition\": {\n            \"name\": \"watchdog\",\n            \"param\": 1000,\n            \"do\": \"node.status({}); node.send(msg);\"\n        },\n        \"status\": {\n            \"fill\": \"blue\",\n            \"shape\": \"dot\",\n            \"text\": {\n                \"get\": \"msg.payload\"\n            }\n        }\n    }\n}","x":310,"y":2640,"wires":[["b627f828.207308"]]},{"id":"5473257d.b9e0cc","type":"ui_group","z":"","name":"Fading","tab":"b3919092.51f7","disp":true,"width":"6","collapse":false},{"id":"b3919092.51f7","type":"ui_tab","z":"","name":"Light","icon":"dashboard","order":3}]
+[{"id":"f4ba4e74.0dc6f","type":"inject","z":"6ff0723.8c6b78c","name":"","topic":"target","payload":"0","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":150,"y":1760,"wires":[["2439b007.ff019"]]},{"id":"d3127034.1ae32","type":"debug","z":"6ff0723.8c6b78c","name":"","active":true,"tosidebar":false,"console":false,"tostatus":true,"complete":"payload","x":510,"y":1760,"wires":[]},{"id":"2439b007.ff019","type":"dsm","z":"6ff0723.8c6b78c","name":"fading","sm_config":"{\n    \"currentState\": \"stopped\",\n    \"states\": {\n        \"stopped\": {\n            \"fade-in\": \"increasing\",\n            \"fade-out\": \"decreasing\"\n        },\n        \"increasing\": {\n            \"increasing\": \"increasing\",\n            \"fade-out\": \"decreasing\",\n            \"stop\": \"stopped\"\n        },\n        \"decreasing\": {\n            \"decreasing\": \"decreasing\",\n            \"fade-in\": \"increasing\",\n            \"stop\": \"stopped\"\n        }\n    },\n    \"data\": {\n      \"brightness\": 0,\n      \"target\": 0,\n      \"step\": 5,\n      \"delay\": 1000\n    },\n    \"methods\": {\n        \"target\": [\n            \"sm.data.target = msg.payload;\",\n            \"msg.payload = sm.data.brightness;\",\n            \"if (sm.data.target >= sm.data.brightness) {\",\n            \"   sm.vector = 'increasing';\",\n            \"} else if (sm.data.target < sm.data.brightness) {\",\n            \"   sm.vector = 'decreasing';\",\n            \"}\",\n            \"if (timeout.id) {\",\n            \"   clearTimeout(timeout.id);\",\n            \"}\",\n            \"sm.currentState = sm.vector;\",\n            \"resume(sm.vector, msg);\"\n        ],\n        \"increasing\": [\n            \"if (msg.payload < sm.data.target) {\",\n            \"   if (msg.payload > sm.data.target) msg.payload = sm.data.target;\",\n            \"   sm.data.brightness = msg.payload;\",\n            \"   timeout.id = setTimeout(function() {\",\n            \"       msg.payload = msg.payload + sm.data.step;\",\n            \"       node.send(msg);\",\n            \"       resume('increasing', msg);\",\n            \"   }, sm.data.delay);\",\n            \"} else {\",\n            \"   sm.currentState = 'stopped';\",\n            \"}\"\n        ],\n        \"decreasing\": [\n            \"if (msg.payload > sm.data.target) {\",\n            \"   if (msg.payload < sm.data.target) msg.payload = sm.data.target;\",\n            \"   sm.data.brightness = msg.payload;\",\n            \"   timeout.id = setTimeout(function() {\",\n            \"       msg.payload = msg.payload - sm.data.step;\",\n            \"       node.send(msg);\",\n            \"       resume('decreasing', msg);\",\n            \"   }, sm.data.delay);\",\n            \"} else {\",\n            \"   sm.currentState = 'stopped';\",\n            \"}\"\n        ],\n        \"stop\": [\n            \"clearTimeout(timeout.id);\"\n        ],\n        \"onAfterTransition\": \"output = false;\",\n        \"status\": {\n            \"fill\": {\n                \"get\": \"sm.currentState==='increasing'?'yellow':sm.currentState==='decreasing'?'blue':'grey'\"\n            },\n            \"shape\": \"dot\",\n            \"text\": {\n                \"get\": \"sm.currentState\"\n            }\n        }\n    }\n}","x":360,"y":1760,"wires":[["d3127034.1ae32"]]},{"id":"94ca40c8.2f2c9","type":"inject","z":"6ff0723.8c6b78c","name":"","topic":"target","payload":"50","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":160,"y":1800,"wires":[["2439b007.ff019"]]},{"id":"15aea14b.a464ff","type":"inject","z":"6ff0723.8c6b78c","name":"","topic":"target","payload":"80","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":160,"y":1840,"wires":[["2439b007.ff019"]]},{"id":"1c05093b.a74af7","type":"ui_slider","z":"6ff0723.8c6b78c","name":"brightness","label":"{{ value }}","group":"f0e5c847.caf348","order":1,"width":0,"height":0,"passthru":true,"topic":"target","min":0,"max":"100","step":"5","x":150,"y":1700,"wires":[["758444f8.ea4c6c"]]},{"id":"758444f8.ea4c6c","type":"dsm","z":"6ff0723.8c6b78c","name":"filter","sm_config":"{\n    \"methods\": {\n        \"onTransition\": {\n            \"name\": \"watchdog\",\n            \"param\": 1000,\n            \"do\": \"node.status({}); node.send(msg);\"\n        },\n        \"status\": {\n            \"fill\": \"blue\",\n            \"shape\": \"dot\",\n            \"text\": {\n                \"get\": \"msg.payload\"\n            }\n        }\n    }\n}","x":350,"y":1700,"wires":[["2439b007.ff019"]]},{"id":"7347af1e.01361","type":"inject","z":"6ff0723.8c6b78c","name":"","topic":"stop","payload":"","payloadType":"str","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":150,"y":1900,"wires":[["2439b007.ff019"]]},{"id":"f0e5c847.caf348","type":"ui_group","z":"","name":"Fading","tab":"3e5ea1c1.bf3bde","disp":true,"width":"6","collapse":false},{"id":"3e5ea1c1.bf3bde","type":"ui_tab","z":"","name":"Light","icon":"dashboard","order":3}]
 ```
