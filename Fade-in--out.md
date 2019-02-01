@@ -21,8 +21,8 @@ msg.payload: <any>
 - **initialdelay**: time before fading starts
 - **start**: start value
 - **end**: end value
-- **duration**: time in Milliseconds
-- **step**: interval time in Milliseconds
+- **duration**: fading time
+- **step**: output interval
 - **unit**: unit for all time values `<Milliseconds> | <Seconds> | <Minutes>`
 
 ### Output
