@@ -23,6 +23,7 @@ msg.payload: <any>
 - **end**: end value
 - **duration**: time in Milliseconds
 - **step**: interval time in Milliseconds
+- **unit**: unit for all time values `<Milliseconds> | <Seconds> | <Minutes>`
 
 ### Output
 
