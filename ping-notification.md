@@ -1,6 +1,6 @@
 `node-red-node-ping` nodes can be used to watch the availability of devices (rpi's, pc's, sensors etc.) in a network.
 
-The dsm ping notification manages the status of the devices. To avoid single failures counters are used.
+The dsm ping notification manages the status of the devices. To filter single failures counters are used.
 For example you can set the limit to 3, so when the counter reaches the limit of 3 a notification is sent once.
 After the ping is ok again an ok notification is sent.
 
