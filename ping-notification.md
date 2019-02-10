@@ -6,6 +6,8 @@ After the ping is ok again an ok notification is sent.
 
 The number of devices (ping nodes) are unlimited.
 
+**Note:** Please, install the latest dsm version
+
 ![ping](https://user-images.githubusercontent.com/5056710/52532629-88e28880-2d28-11e9-928e-e7dd4efb492f.png)
 
 ### Configuration
