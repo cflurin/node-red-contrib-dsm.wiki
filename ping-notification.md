@@ -1,3 +1,84 @@
+`node-red-node-ping` nodes can be used to watch the availability of devices (rpi's, pc's, sensors etc.) in a network.
+
+The dsm ping notification manages the status of the devices. To avoid single failures counters are used.
+For example you can set the limit to 3, so when the counter reaches the limit of 3 a notification is sent once.
+After the ping is ok again an ok notification is sent.
+
+The number of devices (ping nodes) are unlimited.
+
+![ping](https://user-images.githubusercontent.com/5056710/52532629-88e28880-2d28-11e9-928e-e7dd4efb492f.png)
+
+### Configuration
+
 ```
-[{"id":"14243afd.cd1c15","type":"dsm","z":"eb273ea8.d5d53","name":"ping notification","sm_config":"{\n    \"inputTrigger\": \"cmd\",\n    \"outputState\": \"current\",\n    \"currentState\": \"ok\",\n        \"states\": {\n            \"ok\": {\n                \"ok\": \"ok\",\n                \"timeout\": \"failed\"\n            },\n            \"failed\": {\n                \"ok\": \"ok\",\n                \"timeout\": \"failed\"\n            }           \n        },\n    \"data\": {\n        \"limit\": 3,\n        \"count\": {}\n    },\n    \"methods\": {\n        \"default\": [\n            \"sm.ip = msg.topic;\",\n            \n            \"if (typeof sm.data.count[sm.ip] === 'undefined') {\",\n            \"   sm.data.count[sm.ip] = 0;\",\n            \"};\",\n                        \n            \"if (!msg.payload) {\",\n            \"   resume('timeout', msg);\",\n            \"} else {\",\n            \"   resume('ok', msg);\",\n            \"}\",\n            \"output = false;\"\n        ],\n        \"ok\": [\n            \"if (sm.data.count[sm.ip] >= sm.data.limit) {\",\n            \"   msg.payload = sm.ip + ' ping ok';\",\n            \"   msg.topic = 'ping ok';\",\n            \"   output = true;\",\n            \"} else {\",\n            \"   output = false;\",\n            \"};\",\n            \"sm.data.count[sm.ip] = 0;\"\n        ],\n        \"timeout\": [\n            \"sm.data.count[sm.ip]++;\",\n            \n            \"if (sm.data.count[sm.ip] === sm.data.limit) {\",\n            \"   msg.payload = sm.ip + ' ping failed, count ' + sm.data.count[sm.ip];\",\n            \"   msg.topic = 'ping failed';\",           \n            \"} else {\",\n            \"   output = false;\",\n            \"};\"\n        ],\n        \"status\": {\n            \"fill\": {\n                \"get\": \"sm.currentState === 'ok' ? 'green': 'red';\"\n            },\n            \"shape\": \"dot\",\n            \"text\": {\n                \"get\": \"sm.ip + ' ' + sm.currentState;\"\n            }\n        }\n    }\n}","x":590,"y":1280,"wires":[["44884f12.2b514"]]},{"id":"44884f12.2b514","type":"debug","z":"eb273ea8.d5d53","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"false","x":770,"y":1280,"wires":[]},{"id":"e9531089.63258","type":"inject","z":"eb273ea8.d5d53","name":"","topic":"192.168.0.99","payload":"false","payloadType":"bool","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":350,"y":1360,"wires":[["14243afd.cd1c15"]]},{"id":"58521bb4.abf2e4","type":"inject","z":"eb273ea8.d5d53","name":"","topic":"192.168.0.99","payload":"456","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":360,"y":1400,"wires":[["14243afd.cd1c15"]]},{"id":"179f39f9.a59986","type":"ping","z":"eb273ea8.d5d53","name":"","host":"192.168.0.33","timer":"30","x":370,"y":1280,"wires":[["14243afd.cd1c15"]]},{"id":"cf49f574.29c3c8","type":"ping","z":"eb273ea8.d5d53","name":"","host":"192.168.0.34","timer":"30","x":370,"y":1320,"wires":[["14243afd.cd1c15"]]},{"id":"48100f05.826dd","type":"comment","z":"eb273ea8.d5d53","name":"send a notification e.g. to pushover","info":"","x":640,"y":1240,"wires":[]}]
+{
+    "inputTrigger": "cmd",
+    "outputState": "current",
+    "currentState": "ok",
+        "states": {
+            "ok": {
+                "ok": "ok",
+                "timeout": "failed"
+            },
+            "failed": {
+                "ok": "ok",
+                "timeout": "failed"
+            }           
+        },
+    "data": {
+        "limit": 3,
+        "count": {}
+    },
+    "methods": {
+        "default": [
+            "sm.ip = msg.topic;",
+            
+            "if (typeof sm.data.count[sm.ip] === 'undefined') {",
+            "   sm.data.count[sm.ip] = 0;",
+            "};",
+                        
+            "if (!msg.payload) {",
+            "   resume('timeout', msg);",
+            "} else {",
+            "   resume('ok', msg);",
+            "}",
+            "output = false;"
+        ],
+        "ok": [
+            "if (sm.data.count[sm.ip] >= sm.data.limit) {",
+            "   msg.payload = sm.ip + ' ping ok';",
+            "   msg.topic = 'ping ok';",
+            "   output = true;",
+            "} else {",
+            "   output = false;",
+            "};",
+            "sm.data.count[sm.ip] = 0;"
+        ],
+        "timeout": [
+            "sm.data.count[sm.ip]++;",
+            
+            "if (sm.data.count[sm.ip] === sm.data.limit) {",
+            "   msg.payload = sm.ip + ' ping failed, count ' + sm.data.count[sm.ip];",
+            "   msg.topic = 'ping failed';",           
+            "} else {",
+            "   output = false;",
+            "};"
+        ],
+        "status": {
+            "fill": {
+                "get": "sm.currentState === 'ok' ? 'green': 'red';"
+            },
+            "shape": "dot",
+            "text": {
+                "get": "sm.ip + ' ' + sm.currentState;"
+            }
+        }
+    }
+}
+```
+
+### Flow
+
+```
+[{"id":"d4a9edca.cbb66","type":"dsm","z":"6ff0723.8c6b78c","name":"ping notification","sm_config":"{\n    \"inputTrigger\": \"cmd\",\n    \"outputState\": \"current\",\n    \"currentState\": \"ok\",\n        \"states\": {\n            \"ok\": {\n                \"ok\": \"ok\",\n                \"timeout\": \"failed\"\n            },\n            \"failed\": {\n                \"ok\": \"ok\",\n                \"timeout\": \"failed\"\n            }           \n        },\n    \"data\": {\n        \"limit\": 3,\n        \"count\": {}\n    },\n    \"methods\": {\n        \"default\": [\n            \"sm.ip = msg.topic;\",\n            \n            \"if (typeof sm.data.count[sm.ip] === 'undefined') {\",\n            \"   sm.data.count[sm.ip] = 0;\",\n            \"};\",\n                        \n            \"if (!msg.payload) {\",\n            \"   resume('timeout', msg);\",\n            \"} else {\",\n            \"   resume('ok', msg);\",\n            \"}\",\n            \"output = false;\"\n        ],\n        \"ok\": [\n            \"if (sm.data.count[sm.ip] >= sm.data.limit) {\",\n            \"   msg.payload = sm.ip + ' ping ok';\",\n            \"   msg.topic = 'ping ok';\",\n            \"   output = true;\",\n            \"} else {\",\n            \"   output = false;\",\n            \"};\",\n            \"sm.data.count[sm.ip] = 0;\"\n        ],\n        \"timeout\": [\n            \"sm.data.count[sm.ip]++;\",\n            \n            \"if (sm.data.count[sm.ip] === sm.data.limit) {\",\n            \"   msg.payload = sm.ip + ' ping failed, count ' + sm.data.count[sm.ip];\",\n            \"   msg.topic = 'ping failed';\",           \n            \"} else {\",\n            \"   output = false;\",\n            \"};\"\n        ],\n        \"status\": {\n            \"fill\": {\n                \"get\": \"sm.currentState === 'ok' ? 'green': 'red';\"\n            },\n            \"shape\": \"dot\",\n            \"text\": {\n                \"get\": \"sm.ip + ' ' + sm.currentState;\"\n            }\n        }\n    }\n}","x":430,"y":2560,"wires":[["309b1d09.872ee2"]]},{"id":"309b1d09.872ee2","type":"debug","z":"6ff0723.8c6b78c","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"false","x":430,"y":2640,"wires":[]},{"id":"247c4181.790a5e","type":"inject","z":"6ff0723.8c6b78c","name":"","topic":"192.168.0.99","payload":"false","payloadType":"bool","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":170,"y":2640,"wires":[["d4a9edca.cbb66"]]},{"id":"e378436.936dfc","type":"inject","z":"6ff0723.8c6b78c","name":"","topic":"192.168.0.99","payload":"456","payloadType":"num","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":180,"y":2680,"wires":[["d4a9edca.cbb66"]]},{"id":"71bd852f.10080c","type":"comment","z":"6ff0723.8c6b78c","name":"send a notification e.g. to pushover","info":"","x":380,"y":2520,"wires":[]},{"id":"83e55553.d92628","type":"ping","z":"6ff0723.8c6b78c","name":"","host":"192.168.0.33","timer":"30","x":190,"y":2560,"wires":[["d4a9edca.cbb66"]]},{"id":"651841d2.3094b","type":"ping","z":"6ff0723.8c6b78c","name":"","host":"192.168.0.34","timer":"30","x":190,"y":2600,"wires":[["d4a9edca.cbb66"]]}]
 ```
