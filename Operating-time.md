@@ -24,7 +24,7 @@ reset | sets the counter to 0
 * interval_output: true > a msg is sent after every interval
 * interval_output: false > a msg is only sent at stop
 * hms_format: true > time format `hh:mm:ss`
-* hms:format: false > time in seconds
+* hms_format: false > time in seconds
 
 ![operating_time](https://user-images.githubusercontent.com/5056710/46202952-89015f00-c318-11e8-8cec-055f28542e9a.png)
 
