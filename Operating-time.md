@@ -5,9 +5,8 @@ The `operating time` dsm calculates the time a device is on.
 
 topic | action
 ----- | ------
-on | starts counting
+on | starts or continues counting
 off | stops counting
-on | continues counting
 reset | sets the counter to 0
 
 ### Settings
