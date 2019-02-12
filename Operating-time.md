@@ -1,4 +1,31 @@
-**Wiktionary definition:** _The time interval between the instant of the occurrence of a specified input condition to a system and the instant of completion of a specified operation._
+The `operating time` dsm calculates the time a device is on.
+
+### Usage
+
+
+topic | action
+----- | ------
+on | starts counting
+off | stops counting
+on | continues counting
+reset | sets the counter to 0
+
+### Settings
+
+```
+"data": {
+   ....
+   "interval": 1,
+   "interval_output": true,
+   "hms_format": true
+}
+```
+
+* interval: time in seconds
+* interval_output: true > a msg is sent after every interval
+* interval_output: false > a msg is only sent at stop
+* hms_format: true > time format `hh:mm:mm`
+* hms:format: false > time in seconds
 
 ![operating_time](https://user-images.githubusercontent.com/5056710/46202952-89015f00-c318-11e8-8cec-055f28542e9a.png)
 
