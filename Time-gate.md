@@ -30,7 +30,7 @@ In the configuration you can set the on and off time, inside this time-range the
 
 * "on": [00:00 ... 23:59] or a valid [suncalc](https://github.com/mourner/suncalc) property.
 * "off": [00:00 ... 23:59] or a valid [suncalc](https://github.com/mourner/suncalc) property.
-* "day": true/false, true > active, false > inactive
+* "day": true > active, false > inactive
 * "lat": latitude
 * "lon": longitude
 
