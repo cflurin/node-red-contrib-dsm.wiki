@@ -1,6 +1,6 @@
 The `time-gate` dsm combines some properties of timer/scheduler nodes and make it easy to use for severals use cases.
 
-In the configuration you can set the on and off time, inside this time-range the messages are passed through.
+In the configuration you can set the `start` and `end` time, inside the time-range the messages are passed through.
 
 **Note1:** Please, install the latest dsm version.
 
@@ -12,8 +12,8 @@ In the configuration you can set the on and off time, inside this time-range the
 
 ```
     "data": {
-        "on": "sunrise",
-        "off": "14:00",
+        "start": "sunrise",
+        "end": "14:00",
         "day": {
             "Sun": true,
             "Mon": true,
@@ -28,8 +28,8 @@ In the configuration you can set the on and off time, inside this time-range the
     },
 ```
 
-* "on": [00:00 ... 23:59] or a valid [suncalc](https://github.com/mourner/suncalc) property.
-* "off": [00:00 ... 23:59] or a valid [suncalc](https://github.com/mourner/suncalc) property.
+* "start": [00:00 ... 23:59] or a valid [suncalc](https://github.com/mourner/suncalc) property.
+* "end": [00:00 ... 23:59] or a valid [suncalc](https://github.com/mourner/suncalc) property.
 * "day": true > active, false > inactive
 * "lat": latitude
 * "lon": longitude
@@ -41,11 +41,11 @@ In the configuration you can set the on and off time, inside this time-range the
     "stateOutput": "currentState",
     "currentState": "off",
     "states": {
-        "off": {
-            "switch_on": "on"
+        "closed": {
+            "open": "opened"
         },
-        "on": {
-            "switch_off": "off"
+        "open": {
+            "close": "closed"
         }
     },
     "doc": {
@@ -53,8 +53,8 @@ In the configuration you can set the on and off time, inside this time-range the
         "suncalc-link": "https://github.com/mourner/suncalc"      
     },
     "data": {
-        "on": "sunrise",
-        "off": "14:00",
+        "start": "sunrise",
+        "end": "14:00",
         "day": {
             "Sun": true,
             "Mon": true,
@@ -84,36 +84,42 @@ In the configuration you can set the on and off time, inside this time-range the
         ],
         "default": [
             "var d = new Date();",
-            "if (!sm.data.on.includes(':')) {",
-                "sm.on = sm.gethhmm(d, sm.data.on);",
+            "if (!sm.data.start.includes(':')) {",
+                "sm.start = sm.gethhmm(d, sm.data.start);",
             "} else {",
-                "sm.on = sm.data.on;",
+                "sm.start = sm.data.start;",
             "}",
-            "sm.on_m = sm.getm(sm.on);",
+            "sm.start_m = sm.getm(sm.start);",
 
-            "if (!sm.data.off.includes(':')) {",
-                "sm.off = sm.gethhmm(d, sm.data.off);",
+            "if (!sm.data.end.includes(':')) {",
+                "sm.end = sm.gethhmm(d, sm.data.end);",
             "} else {",
-                "sm.off = sm.data.off;",
+                "sm.end = sm.data.end;",
             "}",
-            "sm.off_m = sm.getm(sm.off);",
+            "sm.end_m = sm.getm(sm.end);",
 
             "sm.now = pad(d.getHours()) + ':' + pad(d.getMinutes());",
             "sm.mins = d.getHours()*60 + d.getMinutes();",
             "sm.day = sm.dn[d.getDay()];",
             
-            "if (sm.mins >= sm.on_m && sm.mins <= sm.off_m && sm.data.day[sm.day]) {",
-                "resume('switch_on', msg);",
+            "if (sm.start_m < sm.end_m) {",
+                "if (sm.mins >= sm.start_m && sm.mins <= sm.end_m && sm.data.day[sm.day]) {",
+                    "resume('open', msg);",
+                "} else {",
+                    "resume('close', msg);",
+                "}",
+            "} else if (!(sm.mins >= sm.end_m && sm.mins < sm.start_m) && sm.data.day[sm.day]) {",
+                "resume('open', msg);",
             "} else {",
-                "resume('switch_off', msg);",
+                "resume('close', msg);",            
             "}",
             "output = false;"
         ],
-        "switch_on": [
+        "open": [
             "sm.fill = 'yellow';",
             "output = true;"    
         ],
-        "switch_off": [
+        "close": [
             "sm.fill = 'blue';",
             "output = false;"    
         ],
@@ -123,7 +129,7 @@ In the configuration you can set the on and off time, inside this time-range the
             },
             "shape": "dot",
             "text": {
-                "get": "sm.now + ' [on: ' + sm.on + ' - off: ' + sm.off + ']';"
+                "get": "sm.now + ' [start: ' + sm.start + ' - end: ' + sm.end + ']';"
             }
         }
     }
@@ -133,5 +139,5 @@ In the configuration you can set the on and off time, inside this time-range the
 ### Flow
 
 ```
-[{"id":"5fb1d99.fe69b28","type":"inject","z":"ac4aa9f6.c24288","name":"","topic":"","payload":"my msg","payloadType":"str","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":150,"y":2640,"wires":[["d6123332.a561c"]]},{"id":"d6123332.a561c","type":"dsm","z":"ac4aa9f6.c24288","name":"time gate","sm_config":"{\n    \"triggerInput\": \"cmd\",\n    \"stateOutput\": \"currentState\",\n    \"currentState\": \"off\",\n    \"states\": {\n        \"off\": {\n            \"switch_on\": \"on\"\n        },\n        \"on\": {\n            \"switch_off\": \"off\"\n        }\n    },\n    \"doc\": {\n        \"sun_pos\": \"sunrise, sunset, dawn, dusk, goldenHour, ... see suncalc\",\n        \"suncalc-link\": \"https://github.com/mourner/suncalc\"      \n    },\n    \"data\": {\n        \"on\": \"sunrise\",\n        \"off\": \"14:00\",\n        \"day\": {\n            \"Sun\": true,\n            \"Mon\": true,\n            \"Tue\": true,\n            \"Wed\": true,\n            \"Thu\": true,\n            \"Fri\": true,\n            \"Sat\": true\n        },\n        \"lat\": 51.2,\n        \"lon\": -1.4\n    },\n    \"dn\": [\"Sun\", \"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\"],\n    \"methods\": {\n        \"init\": [\n            \"sm.suncalc = require('suncalc');\",\n            \n            \"sm.getm = function (t) {\",\n                \"var arr = t.split(':');\",\n                \"return parseInt(arr[0])*60 + parseInt(arr[1]);\",\n            \"};\",\n            \n            \"sm.gethhmm = function (d, pos) {\",\n                \"sm.time = sm.suncalc.getTimes(d, sm.data.lat, sm.data.lon)[pos];\",\n                \"return sm.time.getUTCHours() + ':' + sm.time.getUTCMinutes();\",\n            \"};\"\n        ],\n        \"default\": [\n            \"var d = new Date();\",\n            \"if (!sm.data.on.includes(':')) {\",\n                \"sm.on = sm.gethhmm(d, sm.data.on);\",\n            \"} else {\",\n                \"sm.on = sm.data.on;\",\n            \"}\",\n            \"sm.on_m = sm.getm(sm.on);\",\n\n            \"if (!sm.data.off.includes(':')) {\",\n                \"sm.off = sm.gethhmm(d, sm.data.off);\",\n            \"} else {\",\n                \"sm.off = sm.data.off;\",\n            \"}\",\n            \"sm.off_m = sm.getm(sm.off);\",\n\n            \"sm.now = pad(d.getHours()) + ':' + pad(d.getMinutes());\",\n            \"sm.mins = d.getHours()*60 + d.getMinutes();\",\n            \"sm.day = sm.dn[d.getDay()];\",\n            \n            \"if (sm.mins >= sm.on_m && sm.mins <= sm.off_m && sm.data.day[sm.day]) {\",\n                \"resume('switch_on', msg);\",\n            \"} else {\",\n                \"resume('switch_off', msg);\",\n            \"}\",\n            \"output = false;\"\n        ],\n        \"switch_on\": [\n            \"sm.fill = 'yellow';\",\n            \"output = true;\"    \n        ],\n        \"switch_off\": [\n            \"sm.fill = 'blue';\",\n            \"output = false;\"    \n        ],\n        \"status\": {\n            \"fill\": {\n                \"get\": \"sm.fill || 'grey';\"\n            },\n            \"shape\": \"dot\",\n            \"text\": {\n                \"get\": \"sm.now + ' [on: ' + sm.on + ' - off: ' + sm.off + ']';\"\n            }\n        }\n    }\n}","x":310,"y":2640,"wires":[["d459100f.8c55b"]]},{"id":"d459100f.8c55b","type":"debug","z":"ac4aa9f6.c24288","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"true","x":470,"y":2640,"wires":[]}]
+[{"id":"5fb1d99.fe69b28","type":"inject","z":"ac4aa9f6.c24288","name":"","topic":"","payload":"my msg","payloadType":"str","repeat":"","crontab":"","once":false,"onceDelay":0.1,"x":150,"y":2640,"wires":[["d6123332.a561c"]]},{"id":"d6123332.a561c","type":"dsm","z":"ac4aa9f6.c24288","name":"time gate","sm_config":"{\n    \"triggerInput\": \"cmd\",\n    \"stateOutput\": \"currentState\",\n    \"currentState\": \"off\",\n    \"states\": {\n        \"closed\": {\n            \"open\": \"opened\"\n        },\n        \"open\": {\n            \"close\": \"closed\"\n        }\n    },\n    \"doc\": {\n        \"sun_pos\": \"sunrise, sunset, dawn, dusk, goldenHour, ... see suncalc\",\n        \"suncalc-link\": \"https://github.com/mourner/suncalc\"      \n    },\n    \"data\": {\n        \"start\": \"sunrise\",\n        \"end\": \"14:00\",\n        \"day\": {\n            \"Sun\": true,\n            \"Mon\": true,\n            \"Tue\": true,\n            \"Wed\": true,\n            \"Thu\": true,\n            \"Fri\": true,\n            \"Sat\": true\n        },\n        \"lat\": 51.2,\n        \"lon\": -1.4\n    },\n    \"dn\": [\"Sun\", \"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\"],\n    \"methods\": {\n        \"init\": [\n            \"sm.suncalc = require('suncalc');\",\n            \n            \"sm.getm = function (t) {\",\n                \"var arr = t.split(':');\",\n                \"return parseInt(arr[0])*60 + parseInt(arr[1]);\",\n            \"};\",\n            \n            \"sm.gethhmm = function (d, pos) {\",\n                \"sm.time = sm.suncalc.getTimes(d, sm.data.lat, sm.data.lon)[pos];\",\n                \"return sm.time.getUTCHours() + ':' + sm.time.getUTCMinutes();\",\n            \"};\"\n        ],\n        \"default\": [\n            \"var d = new Date();\",\n            \"if (!sm.data.start.includes(':')) {\",\n                \"sm.start = sm.gethhmm(d, sm.data.start);\",\n            \"} else {\",\n                \"sm.start = sm.data.start;\",\n            \"}\",\n            \"sm.start_m = sm.getm(sm.start);\",\n\n            \"if (!sm.data.end.includes(':')) {\",\n                \"sm.end = sm.gethhmm(d, sm.data.end);\",\n            \"} else {\",\n                \"sm.end = sm.data.end;\",\n            \"}\",\n            \"sm.end_m = sm.getm(sm.end);\",\n\n            \"sm.now = pad(d.getHours()) + ':' + pad(d.getMinutes());\",\n            \"sm.mins = d.getHours()*60 + d.getMinutes();\",\n            \"sm.day = sm.dn[d.getDay()];\",\n            \n            \"if (sm.start_m < sm.end_m) {\",\n                \"if (sm.mins >= sm.start_m && sm.mins <= sm.end_m && sm.data.day[sm.day]) {\",\n                    \"resume('open', msg);\",\n                \"} else {\",\n                    \"resume('close', msg);\",\n                \"}\",\n            \"} else if (!(sm.mins >= sm.end_m && sm.mins < sm.start_m) && sm.data.day[sm.day]) {\",\n                \"resume('open', msg);\",\n            \"} else {\",\n                \"resume('close', msg);\",            \n            \"}\",\n            \"output = false;\"\n        ],\n        \"open\": [\n            \"sm.fill = 'yellow';\",\n            \"output = true;\"    \n        ],\n        \"close\": [\n            \"sm.fill = 'blue';\",\n            \"output = false;\"    \n        ],\n        \"status\": {\n            \"fill\": {\n                \"get\": \"sm.fill || 'grey';\"\n            },\n            \"shape\": \"dot\",\n            \"text\": {\n                \"get\": \"sm.now + ' [start: ' + sm.start + ' - end: ' + sm.end + ']';\"\n            }\n        }\n    }\n}","x":310,"y":2640,"wires":[["d459100f.8c55b"]]},{"id":"d459100f.8c55b","type":"debug","z":"ac4aa9f6.c24288","name":"","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"payload","x":490,"y":2640,"wires":[]}]
 ```
