@@ -2,7 +2,7 @@ Watchdog timer - only sending a message if nothing is received within the timeou
 
 You can also stop the watchdog every time with the msg.topic = `stop`.
 
-To trigger the watchdog send the msg with msg.topic = `start`.
+To trigger the watchdog send a message with msg.topic = `start`.
 
 ![watchdog](https://user-images.githubusercontent.com/5056710/53433325-7a68c200-39f4-11e9-9991-a6b1cba59563.png)
 
