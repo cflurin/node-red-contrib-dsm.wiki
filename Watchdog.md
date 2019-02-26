@@ -17,7 +17,7 @@ You can also stop the watchdog at every time sending a message with `msg.topic =
 ```
 
 * "timeout": time in seconds
-* "limit": max number of message to be send.
+* "limit": max number of message to be sent.
 * "count": it is used to count the number of messages. Do not change this value.
 
 **Note: Please, install the latest dsm version.**
