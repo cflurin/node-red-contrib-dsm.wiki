@@ -1,10 +1,26 @@
-Watchdog timer - only sending a message if nothing is received within the timeout (e.g. `timeout: 3`). The dsm will repeat sending the message until the count reaches the limit (e.g. `limit: 4`).
+A Watchdog is a timer that is used to detect and recover from malfunctions. During normal operation, the watchdog is regularly reset to prevent it from elapsing, or `timing out`. If due to an error the watchdog is not reset, the timer will elapse and a timeout message is generated. The watchdog will repeat sending the message until the count reaches the limit [[Wikipedia](https://en.wikipedia.org/wiki/Watchdog_timer)].
 
-You can also stop the watchdog every time with the msg.topic = `stop`.
+To trigger the watchdog send a message with `msg.topic = start`.
 
-To trigger the watchdog send a message with msg.topic = `start`.
+You can also stop the watchdog at every time sending a message with `msg.topic = stop`.
 
 ![watchdog](https://user-images.githubusercontent.com/5056710/53433325-7a68c200-39f4-11e9-9991-a6b1cba59563.png)
+
+### Settings
+
+```
+    "data": {
+        "timeout": 3,
+        "limit": 4,
+        "count": 0
+    },
+```
+
+* "timeout": time in seconds
+* "limit": max number of message to be send.
+* "count": it is used to count the number of messages. Do not change this value.
+
+**Note: Please, install the latest dsm version.**
 
 ### Configuration
 ```
