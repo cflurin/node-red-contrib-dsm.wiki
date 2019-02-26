@@ -1,6 +1,6 @@
 Watchdog timer - only sending a message if nothing is received within the timeout (e.g. `timeout: 3`). The dsm will repeat sending the message until the count reaches the limit (e.g. `limit: 4`).
 
-You can also stop the watchdog at every time with the msg.topic = `stop`.
+You can also stop the watchdog every time with the msg.topic = `stop`.
 
 To trigger the watchdog send the msg with msg.topic = `start`.
 
