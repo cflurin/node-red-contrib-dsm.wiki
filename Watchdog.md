@@ -1,8 +1,8 @@
 A Watchdog is a timer that is used to detect and recover from malfunctions. During normal operation, the watchdog is regularly reset to prevent it from elapsing, or `timing out`. If due to an error the watchdog is not reset, the timer will elapse and a timeout message is generated. [[Wikipedia](https://en.wikipedia.org/wiki/Watchdog_timer)]
 
-Additionally the watchdog will repeat sending the message until the count reaches the limit .
+Additionally the dsm watchdog will repeat sending the message until the count reaches the limit .
 
-To trigger the dsm watchdog send a message with `msg.topic = start`.
+To trigger the watchdog send a message with `msg.topic = start`.
 
 You can also stop the watchdog at every time sending a message with `msg.topic = stop`.
 
