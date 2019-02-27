@@ -2,7 +2,7 @@ A Watchdog is a timer that is used to detect and recover from malfunctions. Duri
 
 Additionally the watchdog will repeat sending the message until the count reaches the limit .
 
-To trigger the watchdog send a message with `msg.topic = start`.
+To trigger the dsm watchdog send a message with `msg.topic = start`.
 
 You can also stop the watchdog at every time sending a message with `msg.topic = stop`.
 
